@@ -10,7 +10,9 @@ The list is ordered from a single inference request to a single GPU, optimized k
 
 The core list uses original papers, official specifications and documentation, creator repositories, and direct implementation work.
 
-If you work on these problems, [Wafer is hiring](https://wafer.ai).
+The scope is inference. A training source appears only when the same mechanism serves inference.
+
+If you work on these problems, [Wafer is hiring](https://www.wafer.ai/careers).
 
 ## Contents
 
@@ -99,7 +101,7 @@ For a practical companion, use the [GPU Mode lectures](https://github.com/gpu-mo
 - [Benchmarking GPUs to Tune Dense Linear Algebra](https://mc.stanford.edu/cgi-bin/images/6/65/SC08_Volkov_GPU.pdf) - The canonical case for reasoning from measured hardware behavior instead of occupancy alone.
 - [CUTLASS 3.x design](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/cutlass_3x_design.html) - The collective and kernel structure used by modern CUTLASS.
 - [Stream-K](https://arxiv.org/abs/2301.03598) - Work-centric GEMM decomposition that splits k-loop iterations evenly across persistent CTAs to avoid wave quantization.
-- [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) - A compact production FP8 GEMM implementation for Hopper.
+- [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) - A compact production tensor-core library: FP8, FP4, and BF16 GEMMs and fused MoE kernels, compiled at runtime.
 
 ### Direct implementation work
 
@@ -205,7 +207,7 @@ For a practical companion, use the [GPU Mode lectures](https://github.com/gpu-mo
 - [MInference 1.0](https://arxiv.org/abs/2407.02490) - Dynamic sparse patterns for long-context prefill on existing models.
 - [Native Sparse Attention](https://arxiv.org/abs/2502.11089) - A model trained with a hardware-aligned sparse attention hierarchy.
 - [DeepSeek-V3.2](https://arxiv.org/abs/2512.02556) - DeepSeek Sparse Attention, where a lightweight learned indexer selects the top-k key-value entries for each query.
-- [vLLM multimodal inputs](https://docs.vllm.ai/en/latest/features/multimodal_inputs/) - Current engine support for text, image, audio, and video inputs.
+- [vLLM-Omni](https://arxiv.org/abs/2602.02204) - Any-to-any multimodal serving as a graph of stages, each served by its own engine with per-stage batching and GPU allocation.
 
 ## 5. Distributed inference
 
@@ -215,13 +217,13 @@ For a practical companion, use the [GPU Mode lectures](https://github.com/gpu-mo
 - [NCCL](https://github.com/NVIDIA/nccl) - NVIDIA's collective communication implementation.
 - [NCCL device-initiated communication](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/deviceapi.html) - Kernel-issued communication over NVLink load/store, NVLink multicast, and GPU-initiated RDMA.
 - [Multi-node NVLink Systems Tuning Guide](https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/) - NVLink and InfiniBand topology in GB200 NVL systems.
-- [Ultra Ethernet 1.0.3 Specification](https://ultraethernet.org/wp-content/uploads/sites/20/2026/08/UE-Specification-1.0.3.pdf) - The scale-out transport specification.
+- [Multipath Reliable Connection](https://arxiv.org/abs/2606.18170) - RoCEv2 extended with per-packet multipath spraying, selective acknowledgment, and path-failure resilience for best-effort Ethernet.
 
 ### Mixture-of-experts serving
 
 - [GShard](https://arxiv.org/abs/2006.16668) - Expert parallelism through all-to-all token dispatch and combine under a per-expert capacity.
 - [DeepSeek-V3](https://arxiv.org/html/2412.19437) - Routed experts, shared experts, and the model-system design.
-- [DeepEP](https://github.com/deepseek-ai/DeepEP) - Expert dispatch and combine kernels.
+- [DeepEP](https://github.com/deepseek-ai/DeepEP) - Expert-parallel all-to-all kernels for MoE dispatch and combine, with weight exchange for redundant experts.
 - [EPLB](https://github.com/deepseek-ai/EPLB) - Expert placement and replication from measured load.
 - [MegaScale-Infer](https://arxiv.org/abs/2504.02263) - Large-scale MoE inference and communication overlap.
 
@@ -242,20 +244,21 @@ For a practical companion, use the [GPU Mode lectures](https://github.com/gpu-mo
 
 ### Serving benchmarks
 
+[Etalon](#start-here-the-minimum-mental-model), in Start here, defines the latency and goodput metrics these benchmarks report.
+
 - [MLPerf Inference](https://arxiv.org/abs/1911.02549) - Reproducible benchmark scenarios and load generation.
-- [Etalon](https://arxiv.org/html/2407.07000) - Goodput under per-request latency SLOs.
 - [ServeGen](https://www.usenix.org/system/files/nsdi26-xiang-servegen.pdf) - Workload generation that preserves important production-trace properties.
 - [BurstGPT](https://github.com/HPMLL/BurstGPT) - A public trace for bursty LLM workloads.
-- [MLPerf Endpoints](https://mlcommons.org/benchmarks/endpoints/) - An endpoint-level benchmark for interactive generative AI.
+- [MLPerf Endpoints](https://mlcommons.org/benchmarks/endpoints/) - An endpoint-level benchmark that reports each system as a curve of throughput against per-user interactivity under rising concurrency.
 
 ## 6. Current hardware
 
-Read each architecture with its ISA or tuning guide. Vendor peak numbers are not performance measurements.
+Read each architecture with its ISA or tuning guide. Vendor peak numbers are not performance measurements. The Hopper and Blackwell tuning guides are under [Programming model](#programming-model).
 
 ### NVIDIA
 
-- [Blackwell architecture brief](https://resources.nvidia.com/en-us-blackwell-architecture/blackwell-architecture-technical-brief) - Blackwell and Blackwell Ultra system architecture.
-- [Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/) - Programming and optimization guidance.
+- [Dissecting the NVIDIA Hopper Architecture through Microbenchmarking](https://arxiv.org/abs/2501.12084) - Measured latency and throughput of the memory hierarchy, TMA, and tensor-core instructions on Hopper, against Ampere and Ada.
+- [Microbenchmarking NVIDIA's Blackwell Architecture](https://doi.org/10.1109/ipdps65963.2026.00087) - Measurements of B200 tensor cores, tensor memory, and the decompression engine, with an open microbenchmark suite.
 - [CUTLASS Blackwell documentation](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell.html) - Blackwell matrix multiply and data-movement support.
 
 ### AMD
