@@ -2,6 +2,8 @@
 
 This is a learning path, not a link collection. A new resource must make the path clearer or more complete.
 
+The guide covers inference. Propose a training source only when the same mechanism serves inference.
+
 ## Before opening a pull request
 
 Answer four questions:
@@ -40,6 +42,8 @@ Frontier items are dated. They enter the core path only when a technical specifi
 
 Keep the description short. Include the source, the answers to the four questions above, and any conflict of interest.
 
-The automated checks reject broken internal anchors and accidental duplicate links. External links are checked separately because some primary sources block automated requests.
+The automated checks reject broken internal anchors and duplicate links. A source is listed once in the guide; if a second section needs it, point to the first listing with an internal anchor. External links are checked separately because some primary sources block automated requests.
+
+Record what changed in [CHANGELOG.md](CHANGELOG.md).
 
 Be direct and constructive. Discuss the content, not the author's credentials.
