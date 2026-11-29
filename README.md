@@ -304,6 +304,8 @@ Read each architecture with its ISA or tuning guide. Vendor peak numbers are not
 - [Dissecting the NVIDIA Hopper Architecture through Microbenchmarking](https://arxiv.org/abs/2501.12084) - Measured latency and throughput of the memory hierarchy, TMA, and tensor-core instructions on Hopper, against Ampere and Ada.
 - [Microbenchmarking NVIDIA's Blackwell Architecture](https://doi.org/10.1109/ipdps65963.2026.00087) - Measurements of B200 tensor cores, tensor memory, and the decompression engine, with an open microbenchmark suite.
 - [CUTLASS Blackwell documentation](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/blackwell.html) - Blackwell matrix multiply and data-movement support.
+- [Vera Rubin NVL72 Multi-Node Performance Tuning Guide](https://docs.nvidia.com/dccpu/vera-mn-perf-tuning-guide/) - System-level tuning for Rubin GPUs, Vera CPUs, NVLink 6, and ConnectX-9 networking.
+- [ThunderKittens on Vera Rubin](https://www.together.ai/blog/to-infinity-and-beyond-thunderkittens-now-on-nvidia-vera-rubin-nvl72) - A Blackwell NVFP4 GEMM carried to Rubin: the larger tensor-core K step, and the tile changes needed to keep the tensor cores fed.
 
 ### AMD
 
@@ -330,7 +332,7 @@ Read each architecture with its ISA or tuning guide. Vendor peak numbers are not
 
 ## Frontier
 
-Verified on **2026-10-17**. This section is kept separate from the core list because the evidence changes quickly.
+Verified on **2026-11-29**. This section is kept separate from the core list because the evidence changes quickly.
 
 ### AI-generated kernels
 
@@ -338,15 +340,17 @@ Verified on **2026-10-17**. This section is kept separate from the core list bec
 - [KernelBench-Verified](https://arxiv.org/html/2607.16241) - Stronger correctness tests and baseline parity.
 - [FlashInfer-Bench](https://proceedings.mlsys.org/paper_files/paper/2026/hash/37e44c4b5321605735be9761f9b758fc-Abstract-Conference.html) - Kernel tasks drawn from real serving traces, with correctness-checked kernels substituted into SGLang and vLLM.
 - [SOL-ExecBench](https://github.com/nvidia/sol-execbench) - Correctness and performance measured against a hardware speed-of-light model.
-- [KernelGuard](https://icml.cc/virtual/2026/67922) - Layered defenses against reward-hacked kernel submissions: static rules, physics-floor checks, and an LLM judge.
+- [KernelGuard](https://github.com/gpu-mode/kernelguard) and its [paper](https://icml.cc/virtual/2026/67922) - Layered defenses against reward-hacked kernel submissions: static rules, physics-floor checks, and an LLM judge.
 
 ### Watchlist
 
-- [NVIDIA Rubin](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/), pending a tuning guide or architecture whitepaper and reproducible measurements on generally available systems.
-- AMD MI455X and Helios, with the [CDNA 5 whitepaper](https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf) and ISA guide published, pending reproducible measurements on shipped systems.
-- [Google TPU 8t and TPU 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive), pending Cloud TPU architecture documentation and reproducible measurements on generally available systems.
+- A kernel-level tuning guide for [NVIDIA Rubin](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/), the counterpart of the Hopper and Blackwell guides.
+- AMD MI455X and Helios, with the [CDNA 5 whitepaper](https://www.amd.com/content/dam/amd/en/documents/products/technologies/cdna/amd-cdna5-whitepaper.pdf) and ISA guide published and systems shipping. AMD's own [GEMM ladder](https://rocm.blogs.amd.com/software-tools-optimization/hipkittens-gemm-ladder/README.html) and [FP4 GEMM in assembly](https://rocm.blogs.amd.com/software-tools-optimization/mi450-asm-fp4-gemm-opt/README.html) are the evidence so far, pending reviewed or independent measurements.
+- [Google TPU 8t and TPU 8i](https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive), and the later TPU 8tx and TPU 8i Max, pending Cloud TPU architecture documentation and reproducible measurements on generally available systems.
 - [UALink 2.0](https://ualinkconsortium.org/specification/), pending shipped silicon and reproducible measurements.
+- [Ultra Ethernet 1.0.3](https://ultraethernet.org/wp-content/uploads/sites/20/2026/08/UE-Specification-1.0.3.pdf), the scale-out transport specification, pending reproducible measurements on conformant hardware.
 - [Gluon](https://triton-lang.org/main/gluon/index.html), Triton's lower-level GPU programming model, pending a stable API across releases.
+- Machine-checked proofs of kernel correctness in Lean and VerCors, pending released artifacts and independent reproduction.
 - Session-aware and agentic scheduling against public production traces.
 - Real-time voice and video serving with complete quality and latency metrics.
 - Inference ASICs, processing in memory, analog compute, and photonic compute with reproducible deployments.
