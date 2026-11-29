@@ -1,45 +1,36 @@
 ---
 name: Add Resource
-about: Suggest a new resource to add to the guide
+about: Propose a primary source for the guide
 title: '[ADD] '
 labels: 'new-resource'
 assignees: ''
 ---
 
-## Resource Details
+<!-- Read CONTRIBUTING.md first: https://github.com/wafer-ai/gpu-perf-engineering-resources/blob/main/CONTRIBUTING.md
+     This is a learning path, not a link collection. Summaries, generic tutorials, marketing pages, and broad surveys are out of scope. -->
+
+## Source
 
 **Title:**
-**Author/Source:**
 **URL:**
 
-## Suggested Placement
+## Why this belongs
 
-**Section:** (e.g., Matrix Multiplication, Attention & Memory-Bound Kernels)
-**Tier:** (1 = Essential, 2 = Deep Dive, 3 = Advanced/Specialized)
+- Mechanism or axiom it teaches:
+- Why it is a primary source (original paper, official specification or documentation, implementing repository, or implementer report with code and measurements):
+- Place in the dependency order (section, and what it should follow):
+- Existing source it replaces, if the section already has five links:
 
-## Why This Resource?
+## Performance claim context
 
-<!-- Explain what makes this resource valuable and unique -->
+<!-- Fill this in only if the description would carry a number. If any item is missing, the number is omitted. -->
 
-## Quality Checklist
+- Hardware and software:
+- Workload:
+- Precision and algorithm:
+- Baseline:
+- Correctness method:
 
-- [ ] Primary source (paper, official docs, or practitioner experience)
-- [ ] Contains real implementation insights (not just conceptual overview)
-- [ ] Link is accessible and working
-- [ ] Not AI-generated content without significant human verification
-- [ ] Adds unique value not covered by existing resources
+## Conflict of interest
 
-## Suggested Format
-
-```markdown
-📝 **Title** - Author
-- [url](https://url)
-- Brief description
-```
-
-## Conflict of Interest
-
-<!-- Disclose if you authored this resource or have a financial interest -->
-
-- [ ] I have no conflict of interest
-- [ ] I authored/contributed to this resource (disclosure: _______________)
+None, or explain:

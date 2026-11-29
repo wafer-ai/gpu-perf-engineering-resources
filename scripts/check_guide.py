@@ -39,8 +39,10 @@ def main() -> int:
                 errors.append(f"README.md:{line_number}: broken internal anchor {target}")
 
     current_section = "before first section"
+    current_heading = "the introduction"
     section_urls: set[str] = set()
     section_line = 0
+    first_seen: dict[str, tuple[int, str]] = {}
 
     def finish_resource_section() -> None:
         if section_line and not section_urls:
@@ -48,6 +50,8 @@ def main() -> int:
 
     for line_number, line in enumerate(lines, 1):
         heading = HEADING.match(line)
+        if heading and len(heading.group(1)) in (2, 3):
+            current_heading = heading.group(2)
         if heading and len(heading.group(1)) == 3:
             finish_resource_section()
             current_section = heading.group(2)
@@ -63,7 +67,16 @@ def main() -> int:
                 errors.append(
                     f"README.md:{line_number}: duplicate link in {current_section!r}: {target}"
                 )
+            elif normalized in first_seen:
+                # A source is listed once. Point to the first listing with an
+                # internal anchor instead of linking it again.
+                first_line, first_heading = first_seen[normalized]
+                errors.append(
+                    f"README.md:{line_number}: link in {current_heading!r} is already listed "
+                    f"in {first_heading!r} (line {first_line}): {target}"
+                )
             section_urls.add(normalized)
+            first_seen.setdefault(normalized, (line_number, current_heading))
 
     finish_resource_section()
 

@@ -367,7 +367,7 @@ A core source must be one of the following:
 
 Performance claims need the hardware, workload, precision, baseline, and correctness method. Otherwise the number is omitted.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a resource.
+See [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a resource. Changes between versions are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

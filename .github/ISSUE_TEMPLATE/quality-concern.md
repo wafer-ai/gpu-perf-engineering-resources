@@ -1,6 +1,6 @@
 ---
 name: Quality Concern
-about: Flag a resource that may no longer meet quality criteria
+about: Flag a resource that may no longer meet the source policy
 title: '[QUALITY] '
 labels: 'quality-review'
 assignees: ''
@@ -16,9 +16,9 @@ assignees: ''
 
 - [ ] Outdated information
 - [ ] Factual inaccuracies
-- [ ] No longer meets quality criteria
-- [ ] Better alternatives exist
-- [ ] Tier misclassification
+- [ ] Not a primary source under the source policy
+- [ ] A better primary source exists
+- [ ] Wrong place in the dependency order
 - [ ] Other: _______________
 
 ## Details
@@ -28,7 +28,7 @@ assignees: ''
 ## Suggested Action
 
 - [ ] Update description
-- [ ] Move to different tier
-- [ ] Move to different section
-- [ ] Remove from guide
+- [ ] Move to a different section
+- [ ] Move to the Frontier watchlist
+- [ ] Remove from the guide
 - [ ] Replace with: _______________
