@@ -1,6 +1,6 @@
 # Changelog
 
-Versions are tagged in git. Dates are when the change reached `main`.
+Dates are when the change reached `main`.
 
 ## V3 - 2026-11-29
 
